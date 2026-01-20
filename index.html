@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFT Rank - Bot Discord pour Teamfight Tactics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(245, 87, 108, 0.4);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(245, 87, 108, 0.6);
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 5px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 8px 35px rgba(79, 172, 254, 0.6);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 60px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .how-to-use {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .command-list {
+            display: grid;
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .command-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-left: 5px solid #f5576c;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .command-item code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            color: #4facfe;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        .about {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #4facfe;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #f5576c;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🎮</div>
+            <h1>TFT Rank</h1>
+            <p class="subtitle">Le bot Discord ultime pour suivre vos performances sur Teamfight Tactics</p>
+            <div>
+                <a href="#" class="cta-button">Ajouter à Discord</a>
+                <a href="https://github.com/Kraaneur/tft-discord-bot" class="cta-button secondary" target="_blank">Voir sur GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features">
+        <div class="container">
+            <h2>🌟 Fonctionnalités</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <span class="feature-icon">🏆</span>
+                    <h3>Classement des Joueurs</h3>
+                    <p>Suivez le classement de tous les joueurs ajoutés au bot et comparez vos performances avec vos amis.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Historique des Parties</h3>
+                    <p>Consultez l'historique complet de vos dernières parties : placement, durée et compositions jouées.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚔️</span>
+                    <h3>Comparatif de Joueurs</h3>
+                    <p>Découvrez qui est le meilleur entre deux joueurs en comparant rang, LP, nombre de parties et plus encore.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Statistiques Détaillées</h3>
+                    <p>Analysez vos performances : compositions favorites, winrate, nombre total de parties, placements moyens...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-use" class="how-to-use">
+        <div class="container">
+            <h2>💡 Comment Utiliser</h2>
+            <div class="command-list">
+                <div class="command-item">
+                    <code>!classement</code>
+                    <p>Affiche le classement de tous les joueurs enregistrés sur le serveur.</p>
+                </div>
+
+                <div class="command-item">
+                    <code>!ranked [pseudo]</code>
+                    <p>Consulte l'historique des dernières parties d'un joueur avec placement, durée et composition.</p>
+                </div>
+
+                <div class="command-item">
+                    <code>!compare [pseudo1] [pseudo2]</code>
+                    <p>Compare deux joueurs et détermine qui est le meilleur selon plusieurs critères.</p>
+                </div>
+
+                <div class="command-item">
+                    <code>!stats [pseudo]</code>
+                    <p>Affiche des statistiques complètes : compos préférées, winrate, nombre de parties, etc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>À Propos</h2>
+            <div class="about-content">
+                <p>TFT Rank est un bot Discord personnel développé avec passion pour améliorer l'expérience des joueurs de Teamfight Tactics. Il permet de suivre facilement vos performances et celles de vos amis, d'analyser vos statistiques et de comparer vos résultats.</p>
+                <br>
+                <p>Le projet est open source et disponible sur GitHub. N'hésitez pas à contribuer ou à signaler des bugs pour améliorer le bot !</p>
+                <br>
+                <p>Développé par <strong>Kraaneur</strong> et <strong>Laxiss</strong> 🚀</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 TFT Rank - Bot Discord pour Teamfight Tactics</p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/Kraaneur/tft-discord-bot" target="_blank">GitHub</a> | 
+                <a href="#">Discord</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.7;">
+                TFT Rank n'est pas affilié à Riot Games. Teamfight Tactics et tous les éléments associés sont des marques de Riot Games.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
